@@ -13,8 +13,13 @@ export const SITE = {
   locale: 'en_IN',
   ogImage: '/og-image.jpg',
   logo: '/icon-512.png',
-  /** Add your real profile URLs here once they exist; they connect the brand across the web. */
-  sameAs: [] as string[],
+  /** The company's social profiles; they connect the brand across the web. */
+  sameAs: [
+    'https://www.linkedin.com/company/claratech-it-solutions',
+    'https://www.instagram.com/claratechitsolutions/',
+    'https://x.com/Claratech_IT',
+    'https://www.facebook.com/profile.php?id=61568343444926',
+  ] as string[],
 }
 
 export type Seo = {
