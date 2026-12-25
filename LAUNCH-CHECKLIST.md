@@ -79,12 +79,12 @@ Paste each ID into `.env` (copy it from `.env.example`). Each line in that file 
 
 ## 7. Social profiles
 
-- [ ] **LinkedIn company page**, plus the founders' personal profiles listing Claratech as their employer
+- [x] **LinkedIn company page**, plus the founders' personal profiles listing Claratech as their employer
 - [ ] **YouTube channel** for software demos and walkthroughs
-- [ ] **Instagram** and **Facebook** business pages
-- [ ] **X** (optional)
+- [x] **Instagram** and **Facebook** business pages
+- [x] **X** (optional)
 - [ ] Use the same logo, a short description and the website link on all of them
-- [ ] 📨 Send all the profile URLs so they can be linked from the website and its structured data (`sameAs`)
+- [x] 📨 Send all the profile URLs so they can be linked from the website and its structured data (`sameAs`)
 
 ## 8. Directories (free listings)
 
