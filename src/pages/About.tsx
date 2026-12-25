@@ -128,6 +128,13 @@ function LogoGroup({ eyebrow, line1, line2, logos, wait, slide }: { eyebrow: str
   )
 }
 
+/** The ClaraQuants motto, one card per word. */
+const QUANT_TRAITS = [
+  ['Think', 'Curious minds who ask why before they ask how.'],
+  ['Engineer', 'Builders who sweat the details nobody else sees.'],
+  ['Innovate', 'Always learning, always chasing a better way.'],
+] as const
+
 export default function About() {
   const storyRef = useReveal<HTMLElement>('[data-reveal]')
   const founderRef = useReveal<HTMLDivElement>('[data-reveal]')
@@ -135,6 +142,7 @@ export default function About() {
   const lifeRef = useReveal<HTMLElement>()
   const lifeCardsRef = useReveal<HTMLDivElement>('[data-reveal="deal"] .ant')
   const presenceRef = useReveal<HTMLElement>()
+  const quantsRef = useReveal<HTMLElement>()
   const stackRef = useReveal<HTMLElement>()
   const [region, setRegion] = useState<string | null>(null)
   const hover = useRef<{ id: string | null; timer: number }>({ id: null, timer: 0 })
@@ -294,12 +302,41 @@ export default function About() {
           </div>
         </section>
 
-        {/* 05 Tools we use | 06 Partner companies */}
+        {/* 05 ClaraQuants: the people behind Claratech */}
+        <section ref={quantsRef} id="claraquants" className="wrap pb-[calc(110*var(--u))]">
+          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+            <div data-reveal="fade">
+              <SectionTitle eyebrow="05 — The people behind Claratech" line1="We're" line2="ClaraQuants." />
+              <p className="mt-6 max-w-[520px] text-[17px] leading-[1.6] text-muted">
+                Without our team, Claratech is just a name. Every product we ship carries the ideas, care and late-night
+                problem solving of the people who build it. They treat each client's business like their own, push each
+                other to do better work, and celebrate every launch together.
+              </p>
+              <p className="mt-4 max-w-[520px] text-[17px] leading-[1.6] text-muted">
+                Joining us? You're not just taking a seat. You're becoming a ClaraQuant.
+              </p>
+              <div className="mono mt-6 text-brand">Welcome aboard, ClaraQuant.</div>
+            </div>
+            <div className="grid gap-4">
+              {QUANT_TRAITS.map(([word, line], i) => (
+                <div key={word} data-reveal="slide" data-delay={i * 120} className="wc flex items-baseline gap-5 rounded-[24px] px-7 py-6">
+                  <span className="mono text-brand">0{i + 1}</span>
+                  <div>
+                    <div className="ant gt text-[34px] leading-none">{word}.</div>
+                    <p className="mt-2 text-[15px] text-muted">{line}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 06 Tools we use | 07 Partner companies */}
         <section ref={stackRef} id="stack" className="wrap pb-[calc(110*var(--u))]">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto_auto] lg:gap-9">
-            <LogoGroup eyebrow="05 — Our stack" line1="Our AI & cloud stack" line2="and ecosystem." logos={STACK} wait={0} slide />
+            <LogoGroup eyebrow="06 — Our stack" line1="Our AI & cloud stack" line2="and ecosystem." logos={STACK} wait={0} slide />
             <div aria-hidden="true" className="border-t-2 border-dotted border-[#b4bfd3] lg:border-t-0 lg:border-l-2" />
-            <LogoGroup eyebrow="06 — Our network" line1="Trusted" line2="delivery network." logos={PARTNERS} wait={300} />
+            <LogoGroup eyebrow="07 — Our network" line1="Trusted" line2="delivery network." logos={PARTNERS} wait={300} />
           </div>
         </section>
 
