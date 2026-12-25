@@ -17,18 +17,20 @@ type Project = {
   icon: IconName
   bg: 'night' | 'ice' | 'royal'
   categories: Filter[]
+  /** Screenshot from public/projects. Without one, the card shows a drawn placeholder window. */
+  shot?: { file: string; width: number; height: number; alt: string }
 }
 
 const PROJECTS: Project[] = [
-  { name: 'Gemraksha', kicker: 'Luxury ecommerce', desc: 'Premium store for high-value luxury products.', tags: ['Ecommerce', 'Luxury Retail'], icon: 'gem', bg: 'night', categories: ['Ecommerce', 'Luxury Brands'] },
-  { name: 'MindScan', kicker: 'AI · Computer vision', desc: 'AI that reads emotional patterns and visual behaviour.', tags: ['AI', 'Emotion Recognition'], icon: 'star', bg: 'ice', categories: ['AI'] },
-  { name: 'Restaurant CRM + WhatsApp Bot', kicker: 'CRM · Automation', desc: 'Orders, customers and follow-ups on autopilot.', tags: ['CRM', 'WhatsApp'], icon: 'chat', bg: 'royal', categories: ['Automation'] },
-  { name: 'P_AACRS', kicker: 'Enterprise AI', desc: 'AI-assisted workflows for complex organisations.', tags: ['Automation', 'Government Systems'], icon: 'shield', bg: 'night', categories: ['AI', 'Automation'] },
-  { name: 'KDL Balaji', kicker: 'Commerce infrastructure', desc: 'Systems for operations and product distribution.', tags: ['Commerce', 'Operations'], icon: 'truck', bg: 'ice', categories: ['Ecommerce'] },
-  { name: 'Dharaam', kicker: 'Scalable ecommerce', desc: 'A retail platform built to grow without breaking.', tags: ['Ecommerce', 'Scalability'], icon: 'cart', bg: 'royal', categories: ['Ecommerce'] },
-  { name: 'SpaceOak Interiors', kicker: 'Luxury interiors', desc: 'A visual-first site for a premium interior brand.', tags: ['Luxury Brand', 'Visual Design'], icon: 'home', bg: 'night', categories: ['Luxury Brands'] },
-  { name: 'CNC Bespoke Designers', kicker: 'Bespoke craftsmanship', desc: 'Elegant showcase for bespoke design work.', tags: ['Luxury Brand', 'Identity'], icon: 'bulb', bg: 'ice', categories: ['Luxury Brands'] },
-  { name: 'Kavi Consulting Inc', kicker: 'Corporate platform', desc: 'Corporate presence built for credibility.', tags: ['Corporate', 'Consulting'], icon: 'briefcase', bg: 'royal', categories: ['Corporate'] },
+  { name: 'Gemraksha', kicker: 'Luxury ecommerce', desc: 'Premium store for high-value luxury products.', tags: ['Ecommerce', 'Luxury Retail'], icon: 'gem', bg: 'night', categories: ['Ecommerce', 'Luxury Brands'], shot: { file: 'gemraksha', width: 885, height: 690, alt: 'Gemraksha online store home page with certified gemstones' } },
+  { name: 'MindScan', kicker: 'AI · Computer vision', desc: 'AI that reads emotional patterns and visual behaviour.', tags: ['AI', 'Emotion Recognition'], icon: 'star', bg: 'ice', categories: ['AI'], shot: { file: 'mindscan', width: 960, height: 600, alt: 'MindScan home page: Understand Your Mind, Begin Your Journey' } },
+  { name: 'Restaurant CRM + WhatsApp Bot', kicker: 'CRM · Automation', desc: 'Orders, customers and follow-ups on autopilot.', tags: ['CRM', 'WhatsApp'], icon: 'chat', bg: 'royal', categories: ['Automation'], shot: { file: 'restaurant-crm', width: 824, height: 446, alt: 'Restaurant CRM dashboard with visits, ratings and customer retention' } },
+  { name: 'P_AACRS', kicker: 'Enterprise AI', desc: 'AI-assisted workflows for complex organisations.', tags: ['Automation', 'Government Systems'], icon: 'shield', bg: 'night', categories: ['AI', 'Automation'], shot: { file: 'p-aacrs', width: 960, height: 680, alt: 'P_AACRS welcome screen with the Kamareddy Police emblem' } },
+  { name: 'KDL Balaji', kicker: 'Commerce infrastructure', desc: 'Systems for operations and product distribution.', tags: ['Commerce', 'Operations'], icon: 'truck', bg: 'ice', categories: ['Ecommerce'], shot: { file: 'kdl-balaji', width: 480, height: 1038, alt: 'KDL Balaji mobile store: Evoking the Infinite' } },
+  { name: 'Dharaam', kicker: 'Scalable ecommerce', desc: 'A retail platform built to grow without breaking.', tags: ['Ecommerce', 'Scalability'], icon: 'cart', bg: 'royal', categories: ['Ecommerce'], shot: { file: 'daaram', width: 1019, height: 603, alt: 'Daaram online clothing store home page' } },
+  { name: 'SpaceOak Interiors', kicker: 'Luxury interiors', desc: 'A visual-first site for a premium interior brand.', tags: ['Luxury Brand', 'Visual Design'], icon: 'home', bg: 'night', categories: ['Luxury Brands'], shot: { file: 'spaceoak-interiors', width: 480, height: 1040, alt: 'SpaceOak Interiors mobile site: Transform Your Space Into a Masterpiece' } },
+  { name: 'CNC Bespoke Designers', kicker: 'Bespoke craftsmanship', desc: 'Elegant showcase for bespoke design work.', tags: ['Luxury Brand', 'Identity'], icon: 'bulb', bg: 'ice', categories: ['Luxury Brands'], shot: { file: 'cnc-bespoke', width: 517, height: 550, alt: 'CNC Bespoke website: Bespoke Joinery' } },
+  { name: 'Kavi Consulting Inc', kicker: 'Corporate platform', desc: 'Corporate presence built for credibility.', tags: ['Corporate', 'Consulting'], icon: 'briefcase', bg: 'royal', categories: ['Corporate'], shot: { file: 'kavi-consulting', width: 787, height: 504, alt: 'Kavi Consulting Inc. website home page' } },
 ]
 
 const BG: Record<Project['bg'], string> = {
@@ -36,6 +38,48 @@ const BG: Record<Project['bg'], string> = {
     'bg-[radial-gradient(90%_90%_at_80%_100%,rgba(47,107,255,.6),rgba(47,107,255,0)_60%),linear-gradient(160deg,#121B36,#070B16)]',
   ice: 'grad-ice',
   royal: 'bg-[linear-gradient(135deg,#1A3FBF,#2F6BFF_60%,#5B95FF)]',
+}
+
+/**
+ * A project screenshot at its own proportions. Phone screens go in a phone that runs off the bottom edge,
+ * wide ones whole in a browser window, and squarish ones in a window that runs off the bottom edge.
+ */
+function Screenshot({ shot }: { shot: NonNullable<Project['shot']> }) {
+  const img = (
+    <img
+      src={`/projects/${shot.file}.webp`}
+      width={shot.width}
+      height={shot.height}
+      alt={shot.alt}
+      loading="lazy"
+      decoding="async"
+      className="block h-auto w-full"
+    />
+  )
+  const ratio = shot.width / shot.height
+  if (ratio < 0.7) {
+    return (
+      <div className="mt-5 w-[160px] self-start rounded-[22px] bg-[#0B1020] p-[5px] shadow-[0_10px_40px_rgba(10,20,60,.45)]">
+        <div className="overflow-hidden rounded-[17px]">{img}</div>
+      </div>
+    )
+  }
+  return (
+    <div
+      // Whole windows: as wide as fits, with the picture at most 205px tall.
+      style={{ maxWidth: ratio < 1.1 ? 250 : Math.min(290, Math.round(205 * ratio)) }}
+      className={`w-[calc(100%-32px)] overflow-hidden rounded-xl bg-white shadow-[0_10px_40px_rgba(10,20,60,.35)] ${
+        ratio < 1.1 ? 'mt-5 self-start' : 'self-center'
+      }`}
+    >
+      <div className="flex gap-[5px] border-b border-line-2 px-2.5 py-[5px]" aria-hidden="true">
+        <span className="size-[6px] rounded-full bg-line-2" />
+        <span className="size-[6px] rounded-full bg-line-2" />
+        <span className="size-[6px] rounded-full bg-line-2" />
+      </div>
+      {img}
+    </div>
+  )
 }
 
 /** Fades in on scroll, then its picture grows upwards while the text pops in. `wait` (ms) staggers the cards in a row. */
@@ -46,9 +90,9 @@ function ProjectCard({ p, wait }: { p: Project; wait: number }) {
       <div
         data-reveal="wipe-up"
         data-delay={wait + 550}
-        className={`relative flex h-[200px] items-end justify-center overflow-hidden rounded-[18px] [--wipe-radius:18px] ${BG[p.bg]}`}
+        className={`relative flex h-[250px] items-end justify-center overflow-hidden rounded-[18px] [--wipe-radius:18px] ${BG[p.bg]}`}
       >
-        <MiniWindow icon={p.icon} title={p.name} compact />
+        {p.shot ? <Screenshot shot={p.shot} /> : <MiniWindow icon={p.icon} title={p.name} compact />}
       </div>
       <div className="flex flex-1 flex-col gap-2.5 px-2.5 pt-[18px] pb-2.5">
         <div data-reveal="pop" data-delay={wait + 600} className="mono text-[10px] text-brand">{p.kicker}</div>
