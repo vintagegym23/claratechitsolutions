@@ -632,3 +632,23 @@
     }
   }
 }
+
+/* Portfolio project popup: fades and rises in over a dimmed page */
+.project-dialog::backdrop {
+  background: rgba(7, 11, 22, 0.72);
+  backdrop-filter: blur(4px);
+}
+.project-dialog[open] {
+  animation: project-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes project-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-dialog[open] {
+    animation: none;
+  }
+}

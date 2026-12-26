@@ -370,12 +370,12 @@ export default function Home() {
                 <span className="ant text-2xl">Restaurant CRM</span>
               </div>
               <div data-reveal="grow" data-delay="550" className="flex min-h-[130px] flex-col justify-between rounded-2xl border border-[rgba(156,194,255,.25)] bg-white/[.06] p-4">
-                <span className="mono text-[9px] text-brand-4">Enterprise AI</span>
-                <span className="ant text-2xl">P_AACRS</span>
+                <span className="mono text-[9px] text-brand-4">AI · Computer vision</span>
+                <span className="ant text-2xl">MindScan</span>
               </div>
               <div data-reveal="grow" data-delay="650" className="flex min-h-[130px] flex-col justify-between rounded-2xl bg-white p-4 text-ink">
-                <span className="mono text-[9px] text-brand">Luxury interiors</span>
-                <span className="ant text-2xl">SpaceOak</span>
+                <span className="mono text-[9px] text-brand">Hospital website</span>
+                <span className="ant text-2xl">Veda Gastro</span>
               </div>
               <span data-reveal="grow" data-delay="750" className="mono col-span-full justify-self-start rounded-full bg-white/[.06] px-3.5 py-2 text-[10px] text-brand-4">
                 Some of our work

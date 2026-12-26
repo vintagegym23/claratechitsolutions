@@ -11,8 +11,9 @@ type Industry = {
   icon: IconName
   challenge: string
   builds: string[]
-  related: string
-  work: string
+  /** Leave out when there's no project to show yet */
+  related?: string
+  work?: string
   dark: boolean
   /** Landing page slug (see data/landing.ts). */
   page?: string
@@ -49,7 +50,7 @@ const INDUSTRIES: Industry[] = [
     challenge: 'Appointments and records still run on paper.',
     builds: ['Booking systems', 'Patient records', 'WhatsApp reminders'],
     related: 'Healthcare clients',
-    work: 'Maatrusri Hospital · Veda Gastro',
+    work: 'Veda Gastro · Sparsha',
     dark: false,
   },
   {
@@ -59,8 +60,8 @@ const INDUSTRIES: Industry[] = [
     icon: 'home',
     challenge: 'Premium brands need a premium online presence.',
     builds: ['Portfolio websites', 'Lead capture', 'CRM'],
-    related: 'Luxury brand sites',
-    work: 'SpaceOak · CNC Bespoke',
+    related: 'Real estate & interiors',
+    work: 'TOD Realty · CNC Bespoke',
     dark: true,
   },
   {
@@ -70,8 +71,6 @@ const INDUSTRIES: Industry[] = [
     icon: 'truck',
     challenge: 'Stock and orders are hard to track in real time.',
     builds: ['Inventory systems', 'Order management', 'Live dashboards'],
-    related: 'Product distribution',
-    work: 'KDL Balaji',
     dark: false,
   },
   {
@@ -124,13 +123,15 @@ function IndustryCard({ i, wait }: { i: Industry; wait: number }) {
         data-delay={wait + 780}
         className={`mt-auto flex flex-wrap items-center justify-between gap-3 [--wipe-radius:16px] rounded-2xl px-4 py-3.5 ${d ? 'bg-white/[.06]' : 'bg-mist'}`}
       >
-        <div>
-          <div className={`mono text-[9px] ${d ? 'text-brand-4' : 'text-muted'}`}>Related work · {i.related}</div>
-          <div className="ant mt-1 text-xl">{i.work}</div>
-        </div>
+        {i.work && (
+          <div>
+            <div className={`mono text-[9px] ${d ? 'text-brand-4' : 'text-muted'}`}>Related work · {i.related}</div>
+            <div className="ant mt-1 text-xl">{i.work}</div>
+          </div>
+        )}
         <Link
           to={i.page ? `/industries/${i.page}` : '/contact'}
-          className={`text-sm font-semibold ${d ? 'text-white hover:text-brand-4' : 'text-ink'}`}
+          className={`ml-auto text-sm font-semibold ${d ? 'text-white hover:text-brand-4' : 'text-ink'}`}
         >
           {i.page ? 'Explore solutions →' : 'Talk to an expert →'}
         </Link>

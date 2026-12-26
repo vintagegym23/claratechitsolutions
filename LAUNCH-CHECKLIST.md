@@ -110,7 +110,7 @@ Fill every profile completely: description, services, portfolio, photos and webs
 ## 10. Content routine (ongoing)
 
 - [ ] **One article a week**, reviewed by someone with real project experience. Topic ideas: "Hospital software cost in India", "ERP for distributors", "Restaurant POS vs aggregator tablets", "How to automate fee reminders"
-- [ ] 📨 **Case studies** of real projects (Gemraksha, KDL Balaji, SpaceOak, Kavi Consulting and others) with client permission: problem, solution, result, screenshots
+- [ ] 📨 **Case studies** of real projects (Gemraksha, Veda Gastro, Yummy Dosa, Kavi Consulting and others) with client permission: problem, solution, result, screenshots
 - [ ] **LinkedIn**: 2–3 posts a week (project learnings, a short version of each article)
 - [ ] **YouTube**: short demos of software you've built (blur client data)
 
